@@ -1,170 +1,241 @@
 
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Burhan Brothers — custom apparel, sportswear and everyday clothing.">
-<title>Burhan Brothers | Clothing & Sportswear</title>
+<title>Burhan Brothers | Custom Clothing</title>
+
 <style>
-:root{--ink:#111;--gold:#c7a45b;--cream:#fbf5e8;--muted:#666;--line:#e9e5dc}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff}
-a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
-header{background:#111;color:#fff;position:sticky;top:0;z-index:20}
-.nav{max-width:1240px;margin:auto;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{font-family:Georgia,serif;font-size:25px;letter-spacing:2px;color:#e5c47e;font-weight:bold}
-.navlinks{display:flex;gap:25px;align-items:center;font-size:14px}.navlinks a:hover{color:#e5c47e}
-.cart-btn,.gold-btn{background:var(--gold);border:0;color:#111;padding:13px 19px;font-weight:bold;border-radius:3px}
-.menu-btn{display:none;background:transparent;color:#fff;border:1px solid #555;padding:8px 10px}
-.hero{min-height:510px;background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.22)),url('https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1800&q=85') center/cover;display:flex;align-items:center;color:#fff}
-.hero-inner{max-width:1240px;width:100%;margin:auto;padding:75px 5%}
-.eyebrow{letter-spacing:4px;color:#e5c47e;font-size:12px;font-weight:bold;text-transform:uppercase}
-h1{font: bold clamp(42px,6vw,76px)/1.03 Georgia,serif;max-width:650px;margin:18px 0}
-.hero p{font-size:17px;line-height:1.7;max-width:520px;color:#eee}.hero .gold-btn{display:inline-block;margin-top:16px}
-.announcement{text-align:center;background:var(--cream);padding:12px;color:#58451f;font-size:13px}
-section{padding:65px 5%}.wrap{max-width:1240px;margin:auto}.section-title{text-align:center;margin:0 0 10px;font: bold 36px Georgia,serif}.sub{text-align:center;color:var(--muted);margin:0 0 34px}
-.category-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-.category-card{position:relative;min-height:250px;overflow:hidden;background:#eee}
-.category-card img{width:100%;height:290px;object-fit:cover;display:block;transition:transform .35s}.category-card:hover img{transform:scale(1.04)}
-.category-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.72),transparent 75%);display:flex;flex-direction:column;justify-content:flex-end;padding:25px;color:#fff}
-.category-overlay h3{font: bold 27px Georgia,serif;margin:0 0 8px}.category-overlay span{font-size:13px;color:#f1dfb9}
-.shop{background:#faf9f6}
-.toolbar{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:0 0 28px}
-.filter{background:#fff;border:1px solid #ddd;padding:10px 16px}.filter.active,.filter:hover{background:#111;color:#fff;border-color:#111}
-.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.product{background:#fff;border:1px solid var(--line);overflow:hidden}
-.product img{width:100%;height:255px;object-fit:cover;display:block;background:#eee}
-.product-info{padding:15px}.tag{font-size:10px;letter-spacing:1px;color:#947333;text-transform:uppercase;font-weight:bold}
-.product h3{font-size:16px;margin:8px 0}.price{font-weight:bold;margin:0 0 13px}
-.product select{width:100%;padding:10px;border:1px solid #ddd;background:#fff;margin-bottom:10px}
-.add{width:100%;padding:11px;background:#111;color:#fff;border:0;font-weight:bold}.add:hover{background:#3a3a3a}
-.note{text-align:center;color:#777;font-size:12px;margin:22px 0 0}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
-.about img{width:100%;height:340px;object-fit:cover}.about h2{font: bold 34px Georgia,serif;margin:0 0 14px}.about p{color:#666;line-height:1.8}
-.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.info-card{border:1px solid var(--line);padding:24px;text-align:center}.info-card h3{font: bold 20px Georgia,serif;margin:8px 0}.info-card p{font-size:14px;line-height:1.6;color:#666}
-footer{background:#111;color:#ddd;padding:42px 5% 20px}.footer-inner{max-width:1240px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}.footer-inner h3{color:#e5c47e;font-family:Georgia,serif}.footer-inner p,.footer-inner a{font-size:13px;line-height:1.9;color:#bbb}.copyright{border-top:1px solid #333;margin:25px auto 0;padding-top:17px;text-align:center;color:#888;font-size:12px;max-width:1240px}
-.cart-panel{position:fixed;right:-440px;top:0;width:min(420px,100%);height:100vh;background:#fff;z-index:40;box-shadow:-8px 0 30px #0002;transition:right .25s;padding:22px;overflow:auto}
-.cart-panel.open{right:0}.cart-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd;padding-bottom:14px}.cart-head h2{font: bold 25px Georgia,serif;margin:0}.close{border:0;background:#eee;padding:8px 12px}
-.cart-item{display:flex;gap:12px;padding:15px 0;border-bottom:1px solid #eee}.cart-item img{width:75px;height:85px;object-fit:cover}.cart-item strong{display:block;margin-bottom:6px}.cart-item small{color:#666}.remove{border:0;background:none;color:#a33;padding:8px 0}
-.cart-total{display:flex;justify-content:space-between;font-weight:bold;font-size:18px;padding:20px 0}.checkout{width:100%;background:#16834a;color:#fff;border:0;padding:15px;font-weight:bold}
-.overlay{position:fixed;inset:0;background:#0007;z-index:30;display:none}.overlay.show{display:block}
-@media(max-width:900px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product img{height:230px}}
-@media(max-width:620px){.nav{padding:14px 5%}.brand{font-size:19px}.menu-btn{display:block}.navlinks{display:none;position:absolute;top:60px;left:0;right:0;background:#111;padding:18px 5%;flex-direction:column;align-items:flex-start}.navlinks.show{display:flex}.cart-btn{padding:10px 12px}.hero{min-height:470px}.hero-inner{padding:55px 6%}.category-grid,.about,.info-grid,.footer-inner{grid-template-columns:1fr}.category-card img{height:230px}section{padding:48px 5%}.product-grid{gap:10px}.product img{height:185px}.product-info{padding:11px}.product h3{font-size:14px}.section-title{font-size:30px}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;color:#222;background:#fff}
+header{background:#090909;color:white;padding:20px 6%;
+display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.logo{font-family:Georgia,serif;color:#d8b66b;font-size:27px;font-weight:bold}
+nav a{color:white;text-decoration:none;margin:0 12px}
+.cart-btn{background:#d8b66b;color:#111;border:0;padding:13px 20px;
+font-weight:bold;cursor:pointer;border-radius:4px}
+.hero{background:linear-gradient(90deg,#171717,#555);
+color:white;padding:100px 8%;min-height:420px}
+.hero small{color:#e1c47c;letter-spacing:4px;font-weight:bold}
+.hero h1{font-family:Georgia,serif;font-size:48px;margin:20px 0}
+.hero p{font-size:18px;line-height:1.7;max-width:550px}
+.gold-btn{display:inline-block;background:#d8b66b;color:#111;
+padding:15px 25px;margin-top:25px;text-decoration:none;font-weight:bold}
+section{padding:65px 6%}
+.section-title{text-align:center;font-family:Georgia,serif;
+font-size:36px;margin-bottom:12px}
+.subtitle{text-align:center;color:#777;margin-bottom:35px}
+.categories,.products{display:grid;grid-template-columns:repeat(2,1fr);gap:25px}
+.category{background:#f2f2f2;padding:35px;text-align:center;border:1px solid #eee}
+.category h3{font-size:23px;margin-bottom:10px}
+.category p{color:#666;line-height:1.6}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.product{border:1px solid #eee;padding:15px;background:#fff}
+.product img{width:100%;height:230px;object-fit:cover;background:#eee}
+.product h3{margin:14px 0 8px}
+.price{color:#a47d32;font-weight:bold;margin:10px 0}
+.product select{width:100%;padding:11px;border:1px solid #ccc;margin:8px 0}
+.product button{width:100%;padding:12px;background:#111;color:white;
+border:0;cursor:pointer;font-weight:bold}
+.product button:hover{background:#b18b43}
+#cart{background:#f7f7f7}
+.cart-item{background:white;padding:15px;margin:12px 0;
+border:1px solid #ddd;display:flex;justify-content:space-between;
+align-items:center;gap:10px;flex-wrap:wrap}
+.qty-controls{display:flex;align-items:center;gap:10px}
+.qty-controls button{padding:7px 13px;border:0;cursor:pointer;
+background:#d8b66b;font-weight:bold;font-size:17px}
+.remove{background:#eee!important;color:#a22;padding:8px!important}
+.whatsapp{display:block;text-align:center;background:#168b48;
+color:white;text-decoration:none;padding:16px;margin-top:20px;
+font-weight:bold}
+footer{background:#090909;color:white;text-align:center;padding:35px}
+footer p{margin:8px}
+@media(max-width:750px){
+ .hero h1{font-size:35px}
+ .product-grid{grid-template-columns:repeat(2,1fr)}
+ header{gap:15px}
+}
+@media(max-width:500px){
+ .product-grid,.categories{grid-template-columns:1fr}
+ nav{width:100%}
+ .hero{padding:65px 7%}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-  <div class="nav">
-    <a class="brand" href="#home">BURHAN BROTHERS</a>
-    <button class="menu-btn" onclick="document.querySelector('.navlinks').classList.toggle('show')">Menu</button>
-    <nav class="navlinks"><a href="#home">Home</a><a href="#categories">Categories</a><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-    <button class="cart-btn" onclick="openCart()">Cart (<span id="cart-count">0</span>)</button>
-  </div>
+ <div class="logo">BURHAN BROTHERS</div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#categories">Categories</a>
+  <a href="#shop">Shop</a>
+  <a href="#contact">Contact</a>
+ </nav>
+ <a class="cart-btn" href="#cart">Cart (<span id="cart-count">0</span>)</a>
 </header>
-<div class="announcement">CUSTOM CLOTHING • SPORTSWEAR • EVERYDAY STYLE — MADE WITH CARE</div>
-<main>
-<section class="hero" id="home"><div class="hero-inner">
-  <div class="eyebrow">STYLE • QUALITY • CONFIDENCE</div>
-  <h1>Wear Your Confidence.</h1>
-  <p>Discover custom clothing, sportswear and everyday essentials from Burhan Brothers. Explore our collections and place your order with ease.</p>
-  <a class="gold-btn" href="#shop">SHOP COLLECTION</a>
-</div></section>
-<section id="categories"><div class="wrap">
-  <h2 class="section-title">Shop Our Categories</h2><p class="sub">Find your style in our two collections</p>
-  <div class="category-grid">
-    <a class="category-card" href="#shop" onclick="setFilter('apparel')"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80" alt="T-shirts and apparel"><div class="category-overlay"><h3>Custom Clothing & Apparel</h3><span>T-Shirts • Track Suits • Polo Shirts • Sports Jerseys</span></div></a>
-    <a class="category-card" href="#shop" onclick="setFilter('lifestyle')"><img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=80" alt="Hoodie and everyday clothing"><div class="category-overlay"><h3>Lifestyle & Everyday Products</h3><span>Hoodies • Sweatshirts • Joggers • Leggings • Caps & Bags</span></div></a>
+
+<section class="hero" id="home">
+ <small>STYLE • QUALITY • COMFORT</small>
+ <h1>Wear Your Style<br>With Confidence</h1>
+ <p>Discover custom clothing and everyday lifestyle products
+ from Burhan Brothers. Explore quality, comfort and style.</p>
+ <a href="#shop" class="gold-btn">SHOP COLLECTION</a>
+</section>
+
+<section id="categories">
+ <h2 class="section-title">Shop Our Categories</h2>
+ <p class="subtitle">Find your style in our two collections</p>
+ <div class="categories">
+  <div class="category">
+   <h3>Custom Clothing & Apparel</h3>
+   <p>T-Shirts, Track Suits, Polo Shirts, Sports Jerseys,
+   Sportswear, Casual Shirts and Kids Clothing.</p>
   </div>
-</div></section>
-<section class="shop" id="shop"><div class="wrap">
-  <h2 class="section-title">Our Collection</h2><p class="sub">Choose a product, select your size and add it to your cart</p>
-  <div class="toolbar">
-    <button class="filter active" data-filter="all" onclick="setFilter('all')">All Products</button>
-    <button class="filter" data-filter="apparel" onclick="setFilter('apparel')">Custom Clothing & Apparel</button>
-    <button class="filter" data-filter="lifestyle" onclick="setFilter('lifestyle')">Lifestyle & Everyday Products</button>
+  <div class="category">
+   <h3>Lifestyle & Everyday Products</h3>
+   <p>Hoodies, Sweatshirts, Joggers, Leggings, Blankets,
+   Tote Bags, Backpacks and Caps.</p>
   </div>
-  <div class="product-grid" id="product-grid"></div>
-  <p class="note">Product photos and prices are examples for the website preview. Confirm final product details and prices before accepting customer orders.</p>
-</div></section>
-<section id="about"><div class="wrap about">
-  <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1000&q=80" alt="Clothing style collection">
-  <div><div class="eyebrow">ABOUT OUR BRAND</div><h2>Welcome to Burhan Brothers</h2><p>We are building a clothing brand focused on custom apparel, sportswear and comfortable everyday products. Our goal is to bring customers stylish choices, clear product information and friendly service.</p><p>Have a design idea or teamwear requirement? Contact us to discuss a custom order.</p><a class="gold-btn" href="#contact">CONTACT US</a></div>
-</div></section>
-<section style="background:#faf9f6"><div class="wrap">
-  <h2 class="section-title">Shopping With Us</h2><p class="sub">Simple and personal service</p>
-  <div class="info-grid">
-    <div class="info-card"><h3>Custom Orders</h3><p>Ask us about custom colors, prints, teamwear and bulk orders.</p></div>
-    <div class="info-card"><h3>Size Assistance</h3><p>Contact us before ordering if you need help choosing a size.</p></div>
-    <div class="info-card"><h3>Order Support</h3><p>Send your cart to us on WhatsApp and confirm availability, delivery and payment details.</p></div>
-  </div>
-</div></section>
-<section id="contact"><div class="wrap" style="text-align:center">
-  <h2 class="section-title">Let's Talk About Your Order</h2><p class="sub">Contact Burhan Brothers for product questions and custom requests.</p>
-  <a class="gold-btn" href="https://wa.me/923076643171" target="_blank" rel="noopener">CHAT ON WHATSAPP</a>
-  <p class="note">Shipping, delivery time and payment method will be confirmed with you before an order is accepted.</p>
-</div></section>
-</main>
-<footer><div class="footer-inner">
-  <div><a class="brand" href="#home">BURHAN BROTHERS</a><p>Custom clothing, sportswear and everyday essentials.</p></div>
-  <div><h3>Explore</h3><p><a href="#categories">Categories</a><br><a href="#shop">Shop</a><br><a href="#about">About Us</a></p></div>
-  <div><h3>Contact</h3><p><a href="https://wa.me/923076643171" target="_blank" rel="noopener">WhatsApp: +92 307 6643171</a><br><a href="#contact">Order Support</a></p></div>
-</div><div class="copyright">© 2026 Burhan Brothers. All rights reserved.</div></footer>
-<div class="overlay" id="overlay" onclick="closeCart()"></div>
-<aside class="cart-panel" id="cart-panel"><div class="cart-head"><h2>Your Cart</h2><button class="close" onclick="closeCart()">Close</button></div><div id="cart-items"></div><div class="cart-total"><span>Estimated total</span><span id="cart-total">$0.00</span></div><button class="checkout" onclick="checkoutWhatsApp()">ORDER VIA WHATSAPP</button><p class="note">Your order is not confirmed until we reply and confirm the details.</p></aside>
+ </div>
+</section>
+
+<section id="shop">
+ <h2 class="section-title">Our Products</h2>
+ <p class="subtitle">Choose your product and size. Contact us for price.</p>
+
+ <div class="product-grid" id="product-list"></div>
+</section>
+
+<section id="cart">
+ <h2 class="section-title">Your Shopping Cart</h2>
+ <p class="subtitle">Review your selected products and quantities</p>
+ <div id="cart-items">Your cart is empty.</div>
+ <a id="whatsapp-order" class="whatsapp" href="#" target="_blank">
+  SEND INQUIRY ON WHATSAPP
+ </a>
+</section>
+
+<section id="contact">
+ <h2 class="section-title">Contact Burhan Brothers</h2>
+ <p class="subtitle">Have a question? Contact us for product details and prices.</p>
+ <p style="text-align:center">WhatsApp: +92 307 6643171</p>
+</section>
+
+<footer>
+ <div class="logo">BURHAN BROTHERS</div>
+ <p>Custom Clothing • Lifestyle Products</p>
+ <p>Quality | Style | Comfort</p>
+ <p>© 2026 Burhan Brothers. All Rights Reserved.</p>
+</footer>
+
 <script>
-const products=[
-{id:1,name:"Classic Custom T-Shirt",category:"apparel",price:18,image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80",sizes:["S","M","L","XL","2XL"]},
-{id:2,name:"Performance Track Suit",category:"apparel",price:48,image:"https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=700&q=80",sizes:["S","M","L","XL","2XL"]},
-{id:3,name:"Custom Polo Shirt",category:"apparel",price:25,image:"https://images.unsplash.com/photo-1625910513413-5fc3c6f5b7d5?auto=format&fit=crop&w=700&q=80",sizes:["S","M","L","XL","2XL"]},
-{id:4,name:"Sports Jersey",category:"apparel",price:29,image:"https://images.unsplash.com/photo-1574629810360-7ef1a1e5c6b5?auto=format&fit=crop&w=700&q=80",sizes:["S","M","L","XL","2XL"]},
-{id:5,name:"Everyday Hoodie",category:"lifestyle",price:38,image:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80",sizes:["S","M","L","XL","2XL"]},
-{id:6,name:"Classic Sweatshirt",category:"lifestyle",price:34,image:"https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=700&q=80",sizes:["S","M","L","XL","2XL"]},
-{id:7,name:"Casual Joggers",category:"lifestyle",price:32,image:"https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=700&q=80",sizes:["S","M","L","XL","2XL"]},
-{id:8,name:"Everyday Cap",category:"lifestyle",price:16,image:"https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=700&q=80",sizes:["One size"]}
+const products = [
+ {name:"Classic T-Shirt",cat:"Clothing",img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"},
+ {name:"Custom Track Suit",cat:"Clothing",img:"https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=600"},
+ {name:"Polo Shirt",cat:"Clothing",img:"https://images.unsplash.com/photo-1586790170083-2f9cead732a4?w=600"},
+ {name:"Sports Jersey",cat:"Clothing",img:"https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=600"},
+ {name:"Custom Hoodie",cat:"Lifestyle",img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600"},
+ {name:"Sweatshirt",cat:"Lifestyle",img:"https://images.unsplash.com/photo-1578681994506-b8f463449011?w=600"},
+ {name:"Joggers",cat:"Lifestyle",img:"https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=600"},
+ {name:"Baseball Cap",cat:"Lifestyle",img:"https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=600"},
+ {name:"Tote Bag",cat:"Lifestyle",img:"https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=600"}
 ];
-let cart=[];
-function renderProducts(filter="all"){
- const grid=document.getElementById("product-grid");grid.innerHTML="";
- products.filter(p=>filter==="all"||p.category===filter).forEach(p=>{
-  const card=document.createElement("article");card.className="product";
-  card.innerHTML=`<img src="${p.image}" alt="${p.name}" loading="lazy"><div class="product-info"><div class="tag">${p.category==="apparel"?"Custom Clothing & Apparel":"Lifestyle & Everyday Products"}</div><h3>${p.name}</h3><p class="price">From $${p.price.toFixed(2)}</p><select id="size-${p.id}" aria-label="Choose size for ${p.name}">${p.sizes.map(s=>`<option>${s}</option>`).join("")}</select><button class="add" onclick="addToCart(${p.id})">ADD TO CART</button></div>`;
-  grid.appendChild(card);
- });
+
+let cart = [];
+
+function showProducts(){
+ const area=document.getElementById("product-list");
+ area.innerHTML=products.map((p,i)=>`
+  <div class="product">
+   <img src="${p.img}" alt="${p.name}">
+   <h3>${p.name}</h3>
+   <div class="price">Contact for Price</div>
+   <select id="size-${i}">
+    <option value="">Select Size</option>
+    <option>XS</option>
+    <option>S</option>
+    <option>M</option>
+    <option>L</option>
+    <option>XL</option>
+    <option>XXL</option>
+   </select>
+   <button onclick="addToCart(${i})">ADD TO CART</button>
+  </div>
+ `).join("");
 }
-function setFilter(filter){
- document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b.dataset.filter===filter));
- renderProducts(filter);
+
+function addToCart(i){
+ const size=document.getElementById("size-"+i).value;
+ if(!size){
+  alert("Please select a size first.");
+  return;
+ }
+ const p=products[i];
+ const existing=cart.find(x=>x.name===p.name && x.size===size);
+ if(existing){
+  existing.qty++;
+ }else{
+  cart.push({name:p.name,size:size,qty:1});
+ }
+ updateCart();
+ alert(p.name+" added to cart!");
 }
-function addToCart(id){
- const p=products.find(x=>x.id===id),size=document.getElementById("size-"+id).value;
- const found=cart.find(x=>x.id===id&&x.size===size);
- if(found)found.qty++;else cart.push({...p,size,qty:1});
- updateCart();openCart();
+
+function changeQty(i,change){
+ cart[i].qty+=change;
+ if(cart[i].qty<=0){
+  cart.splice(i,1);
+ }
+ updateCart();
 }
+
+function removeItem(i){
+ cart.splice(i,1);
+ updateCart();
+}
+
 function updateCart(){
- document.getElementById("cart-count").textContent=cart.reduce((n,x)=>n+x.qty,0);
- const box=document.getElementById("cart-items");box.innerHTML="";
- if(!cart.length)box.innerHTML="<p>Your cart is empty.</p>";
- cart.forEach((x,i)=>{const el=document.createElement("div");el.className="cart-item";el.innerHTML=`<img src="${x.image}" alt=""><div style="flex:1"><strong>${x.name}</strong><small>Size: ${x.size} • Qty: ${x.qty}<br>$${(x.price*x.qty).toFixed(2)}</small><br><button class="remove" onclick="removeItem(${i})">Remove</button></div>`;box.appendChild(el)});
- document.getElementById("cart-total").textContent="$"+cart.reduce((n,x)=>n+x.price*x.qty,0).toFixed(2);
+ const area=document.getElementById("cart-items");
+ document.getElementById("cart-count").textContent=
+  cart.reduce((sum,x)=>sum+x.qty,0);
+
+ if(cart.length===0){
+  area.innerHTML="Your cart is empty.";
+  document.getElementById("whatsapp-order").href="#";
+  return;
+ }
+
+ area.innerHTML=cart.map((x,i)=>`
+  <div class="cart-item">
+   <div>
+    <strong>${x.name}</strong><br>
+    <small>Size: ${x.size}</small><br>
+    <small>Contact for Price</small>
+   </div>
+   <div class="qty-controls">
+    <button onclick="changeQty(${i},-1)">−</button>
+    <strong>${x.qty}</strong>
+    <button onclick="changeQty(${i},1)">+</button>
+    <button class="remove" onclick="removeItem(${i})">Remove</button>
+   </div>
+  </div>
+ `).join("");
+
+ const message="Hello Burhan Brothers! I want to inquire about these products:\n\n"+
+ cart.map(x=>x.name+" | Size: "+x.size+" | Quantity: "+x.qty).join("\n")+
+ "\n\nPlease share the prices. Thank you!";
+
+ document.getElementById("whatsapp-order").href=
+ "https://wa.me/923076643171?text="+encodeURIComponent(message);
 }
-function removeItem(i){cart.splice(i,1);updateCart()}
-function openCart(){document.getElementById("cart-panel").classList.add("open");document.getElementById("overlay").classList.add("show")}
-function closeCart(){document.getElementById("cart-panel").classList.remove("open");document.getElementById("overlay").classList.remove("show")}
-function checkoutWhatsApp(){
- if(!cart.length){alert("Your cart is empty.");return}
- let message="Hello Burhan Brothers! I would like to enquire about this order:%0A%0A";
- cart.forEach(x=>message+=encodeURIComponent(x.name+" | Size: "+x.size+" | Qty: "+x.qty+" | $"+(x.price*x.qty).toFixed(2))+"%0A");
- const total=cart.reduce((n,x)=>n+x.price*x.qty,0);
- message+="%0AEstimated total: $"+total.toFixed(2)+"%0APlease confirm availability, shipping and payment details.";
- window.open("https://wa.me/923076643171?text="+message,"_blank");
-}
-renderProducts();updateCart();
+
+showProducts();
+updateCart();
 </script>
+
 </body>
 </html>
-
-
-
