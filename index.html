@@ -36,11 +36,13 @@
     .qty-controls{display:flex;align-items:center;gap:10px}
     .qty-controls button{padding:7px 13px;border:0;cursor:pointer;background:#d8b66b;font-weight:bold;font-size:17px}
     .remove{background:#eee!important;color:#a22;padding:8px!important}
-    .whatsapp{display:block;text-align:center;background:#168b48;color:white;text-decoration:none;padding:16px;margin-top:20px;font-weight:bold}
+    .wa-buttons{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:20px}
+    .whatsapp{display:block;text-align:center;background:#168b48;color:white;text-decoration:none;padding:16px;font-weight:bold;border-radius:4px}
+    .whatsapp:hover{background:#12733b}
     footer{background:#090909;color:white;text-align:center;padding:35px}
     footer p{margin:8px}
     @media(max-width:750px){.hero h1{font-size:35px}.product-grid{grid-template-columns:repeat(2,1fr)}header{gap:15px}}
-    @media(max-width:500px){.product-grid,.categories{grid-template-columns:1fr}nav{width:100%}.hero{padding:65px 7%}}
+    @media(max-width:500px){.product-grid,.categories,.wa-buttons{grid-template-columns:1fr}nav{width:100%}.hero{padding:65px 7%}}
   </style>
 </head>
 <body>
@@ -88,13 +90,19 @@
     <h2 class="section-title">Your Shopping Cart</h2>
     <p class="subtitle">Review your selected products and quantities</p>
     <div id="cart-items">Your cart is empty.</div>
-    <a id="whatsapp-order" class="whatsapp" href="#" target="_blank">SEND INQUIRY ON WHATSAPP</a>
+    <div class="wa-buttons">
+      <a id="whatsapp-order-1" class="whatsapp" href="#" target="_blank">WHATSAPP INQUIRY (+92 307 6643171)</a>
+      <a id="whatsapp-order-2" class="whatsapp" href="#" target="_blank">WHATSAPP INQUIRY (+92 322 7409838)</a>
+    </div>
   </section>
 
   <section id="contact">
     <h2 class="section-title">Contact Burhan Brothers</h2>
     <p class="subtitle">Have a question? Contact us for product details and prices.</p>
-    <p style="text-align:center">WhatsApp: +92 307 6643171</p>
+    <p style="text-align:center;line-height:1.8">
+      <strong>WhatsApp 1:</strong> +92 307 6643171<br>
+      <strong>WhatsApp 2:</strong> +92 322 7409838
+    </p>
   </section>
 
   <footer>
@@ -107,10 +115,10 @@
   <script>
     const products = [
       {name: "Sublimation Sweat T-Shirt (Full Sleeve)", cat: "Clothing", img: "tshirt-catalog.png.png"},
-      {name: "Sublimation Hoodie (Full Sleeve)", cat: "Lifestyle", img: "tshirt-catalog.png.png"},
-      {name: "Sublimation Baseball (Full Sleeve)", cat: "Clothing", img: "tshirt-catalog.png.png"},
-      {name: "Sublimation Basketball (Full Sleeve)", cat: "Clothing", img: "tshirt-catalog.png.png"},
-      {name: "Sublimation Track Suit (Full Sleeve)", cat: "Clothing", img: "tshirt-catalog.png.png"}
+      {name: "Sublimation Hoodie (Full Sleeve)", cat: "Lifestyle", img: ""},
+      {name: "Sublimation Baseball (Full Sleeve)", cat: "Clothing", img: ""},
+      {name: "Sublimation Basketball (Full Sleeve)", cat: "Clothing", img: ""},
+      {name: "Sublimation Track Suit (Full Sleeve)", cat: "Clothing", img: ""}
     ];
 
     let cart = [];
@@ -119,7 +127,10 @@
       const area = document.getElementById("product-list");
       area.innerHTML = products.map((p, i) => `
         <div class="product">
-          <img src="${p.img}" alt="${p.name}">
+          ${p.img 
+            ? `<img src="${p.img}" alt="${p.name}">` 
+            : `<div style="width:100%;height:230px;background:#f2f2f2;display:flex;align-items:center;justify-content:center;color:#888;font-size:14px;">Photo Coming Soon</div>`
+          }
           <h3>${p.name}</h3>
           <div class="price">Contact for Price</div>
           <select id="size-${i}">
@@ -173,7 +184,8 @@
 
       if (cart.length === 0) {
         area.innerHTML = "Your cart is empty.";
-        document.getElementById("whatsapp-order").href = "#";
+        document.getElementById("whatsapp-order-1").href = "#";
+        document.getElementById("whatsapp-order-2").href = "#";
         return;
       }
 
@@ -197,8 +209,9 @@
         cart.map(x => x.name + " | Size: " + x.size + " | Quantity: " + x.qty).join("\n") +
         "\n\nPlease share the prices. Thank you!";
 
-      document.getElementById("whatsapp-order").href =
-        "https://wa.me" + encodeURIComponent(message);
+      const encodedMsg = encodeURIComponent(message);
+      document.getElementById("whatsapp-order-1").href = "https://wa.me" + encodedMsg;
+      document.getElementById("whatsapp-order-2").href = "https://wa.me" + encodedMsg;
     }
 
     showProducts();
